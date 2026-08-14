@@ -1,0 +1,12 @@
+{
+  "path": "/home/dean/repos/Responses/oai.txt",
+  "device": "cuda",
+  "steps": 30,
+  "vocabulary": 512,
+  "components": ["hard episodic memory", "episode-indexed fast-weight bank"],
+  "evaluation_loss": {"transformer": 24.885138750076294, "hybrid_episodic": 18.253992319107056, "integrated_episode_bank": 14.38277268409729},
+  "latency_ms": {"transformer": 3.23836900133756, "hybrid_episodic": 327.5880743996822, "integrated_episode_bank": 351.44782479910646},
+  "parameters": {"transformer": 136960, "hybrid_episodic": 331687, "integrated_episode_bank": 336359},
+  "gate_g7_passed": false,
+  "note": "The conservative G3/G5 candidate improves short-run local-corpus loss over episodic-only, but its hard episodic path is two orders of magnitude slower than the dense Transformer and is not a Pareto result."
+}

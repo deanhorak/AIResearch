@@ -1,0 +1,16 @@
+{
+  "device": "cuda",
+  "steps": 200,
+  "query_weight": 16.0,
+  "transition_gate_auxiliary": true,
+  "models": {
+    "transformer": {"parameters": 29152, "parameter_ratio": 1.0, "train_recall": 0.0, "four_x_recall": 0.0, "final_loss": 268.0485534667969, "latency_ms": 1.7695346662852292},
+    "sliding": {"parameters": 29152, "parameter_ratio": 1.0, "train_recall": 0.0, "four_x_recall": 0.0078125, "final_loss": 274.61456298828125, "latency_ms": 2.027362999797333},
+    "recurrent": {"parameters": 29152, "parameter_ratio": 1.0, "train_recall": 0.015625, "four_x_recall": 0.0078125, "final_loss": 158.23553466796875, "latency_ms": 143.31175499925544},
+    "selective": {"parameters": 28644, "parameter_ratio": 0.9825740944017564, "train_recall": 0.0, "four_x_recall": 0.0078125, "final_loss": 294.5023193359375, "latency_ms": 170.20362866848396},
+    "hybrid": {"parameters": 29144, "parameter_ratio": 0.9997255762897914, "train_recall": 0.140625, "four_x_recall": 0.03125, "final_loss": 138.14312744140625, "latency_ms": 7.814188335032668}
+  },
+  "hybrid_to_transformer_four_x_recall": 0.0,
+  "gate_g1_passed": false,
+  "note": "Signed normalized bounded associative state gives exact direct short-context retrieval and improves the trained hybrid to 3.125% at 4x context, but accumulated unrelated writes still interfere; the full-attention reference remains zero under this randomized 200-step budget, so the frozen ratio is unresolved."
+}

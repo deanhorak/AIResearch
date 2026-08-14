@@ -1,0 +1,134 @@
+{
+  "device": "cuda",
+  "models": {
+    "hybrid": {
+      "device": "cuda",
+      "evaluation": {
+        "batches": 2.0,
+        "loss": 11.231229305267334,
+        "perplexity": 75450.328125
+      },
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 0.5536262529983651,
+        "estimated_joules_per_token": 0.0028834700676998184,
+        "latency_ms_max": 5.600107000645949,
+        "latency_ms_mean": 5.518603000382427,
+        "latency_ms_min": 5.425575000117533,
+        "latency_ms_relative_range": 0.031626119964839106,
+        "parameters": 33295.0,
+        "peak_vram_bytes": 26927616.0,
+        "power_watts_after": 33.44,
+        "power_watts_before": 33.44,
+        "sequence_length": 64.0
+      },
+      "parameter_ratio": 1.0014136188642926,
+      "parameters": 33295,
+      "train": {
+        "final_loss": 11.727624893188477,
+        "initial_loss": 12.11898422241211,
+        "steps": 20.0,
+        "tokens": 2560.0
+      }
+    },
+    "recurrent": {
+      "device": "cuda",
+      "evaluation": {
+        "batches": 2.0,
+        "loss": 15.243228435516357,
+        "perplexity": 4169175.75
+      },
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 3.949675720805953,
+        "estimated_joules_per_token": 0.020571227712531007,
+        "latency_ms_max": 44.55369500283268,
+        "latency_ms_mean": 39.38843900080732,
+        "latency_ms_min": 36.75814500093111,
+        "latency_ms_relative_range": 0.19791467241801064,
+        "parameters": 33216.0,
+        "peak_vram_bytes": 19385344.0,
+        "power_watts_after": 33.43,
+        "power_watts_before": 33.42,
+        "sequence_length": 64.0
+      },
+      "parameter_ratio": 0.9990375360923965,
+      "parameters": 33216,
+      "train": {
+        "final_loss": 15.64518928527832,
+        "initial_loss": 22.605628967285156,
+        "steps": 20.0,
+        "tokens": 2560.0
+      }
+    },
+    "sliding": {
+      "device": "cuda",
+      "evaluation": {
+        "batches": 2.0,
+        "loss": 20.460006713867188,
+        "perplexity": 768542720.0
+      },
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 0.20161928667512258,
+        "estimated_joules_per_token": 0.00105010045143293,
+        "latency_ms_max": 2.1107259999553207,
+        "latency_ms_mean": 2.0169996666178727,
+        "latency_ms_min": 1.9632919975265395,
+        "latency_ms_relative_range": 0.0730956999492222,
+        "parameters": 33248.0,
+        "peak_vram_bytes": 19206144.0,
+        "power_watts_after": 33.32,
+        "power_watts_before": 33.32,
+        "sequence_length": 64.0
+      },
+      "parameter_ratio": 1.0,
+      "parameters": 33248,
+      "train": {
+        "final_loss": 19.7239933013916,
+        "initial_loss": 21.290882110595703,
+        "steps": 20.0,
+        "tokens": 2560.0
+      }
+    },
+    "transformer": {
+      "device": "cuda",
+      "evaluation": {
+        "batches": 2.0,
+        "loss": 19.374625205993652,
+        "perplexity": 259593152.0
+      },
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 0.22416286707062683,
+        "estimated_joules_per_token": 0.0011675149326595146,
+        "latency_ms_max": 2.4022420002438594,
+        "latency_ms_mean": 2.260161999098879,
+        "latency_ms_min": 2.168413997424068,
+        "latency_ms_relative_range": 0.10345630220887622,
+        "parameters": 33248.0,
+        "peak_vram_bytes": 19205632.0,
+        "power_watts_after": 33.06,
+        "power_watts_before": 33.06,
+        "sequence_length": 64.0
+      },
+      "parameter_ratio": 1.0,
+      "parameters": 33248,
+      "train": {
+        "final_loss": 19.822799682617188,
+        "initial_loss": 20.253511428833008,
+        "steps": 20.0,
+        "tokens": 2560.0
+      }
+    }
+  },
+  "parameter_ratios": {
+    "hybrid": 1.0014136188642926,
+    "recurrent": 0.9990375360923965,
+    "sliding": 1.0,
+    "transformer": 1.0
+  },
+  "path": "/home/dean/repos/Responses/Advanced Paradigms in.txt",
+  "target_parameters": 33248,
+  "vocabulary": 512
+}

@@ -1,0 +1,48 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and packaging output
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Native/CUDA build products
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+
+# Local datasets, checkpoints, and experiment scratch space
+data/
+datasets/
+models/
+checkpoints/
+runs/
+wandb/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Profiling and temporary output
+*.log
+*.prof
+tmp/

@@ -1,0 +1,44 @@
+{
+  "artifact": "phase8_native_control_cuda",
+  "device": "cuda",
+  "seed": 1,
+  "model": "hybrid",
+  "model_parameters": 265064,
+  "sequence_length": 128,
+  "control_events": 1048576,
+  "active_events_from_model": 128,
+  "native_cuda_extension": {
+    "source": "native/ughm_control_plane.cpp + native/ughm_control_plane.cu",
+    "architecture": "sm_86",
+    "selector_reference_ms": 1.232119369506836,
+    "selector_native_cuda_ms": 0.12801695823669434,
+    "selector_speedup": 9.62465743974899,
+    "repeats_profiled": 100,
+    "profiler_timing": true
+  },
+  "numerical_match": true,
+  "max_score_error": 0.0,
+  "capability_max_abs_error": 0.0,
+  "capability_loss": 0.0,
+  "control_state_layout": {
+    "reference_bytes_per_event": 16,
+    "native_bytes_per_event": 6,
+    "reduction": 2.6666666666666665,
+    "record": "uint8 kind + uint8 active + float32 score"
+  },
+  "snnframe_live_compact_dispatch": {
+    "source": "native/snnframe_live_native_control_smoke.cpp",
+    "static_library": "/home/dean/repos/SNNFrame/build/src/libsnnfw.a",
+    "compiled": true,
+    "scheduled_active_events": 2,
+    "pending_spikes_verified": 2
+  },
+  "gate_g8": {
+    "numerical_match": true,
+    "batch_one_speedup_or_state_reduction": true,
+    "capability": true,
+    "profiled": true,
+    "passed": true
+  },
+  "note": "The dense hybrid remains the capability-bearing data plane; native CUDA selects compact control events and the live SNNFrame bridge schedules the active records. The reported speedup is for the control selector, while the independent 2.67x control-state reduction satisfies the alternative G8 resource criterion."
+}

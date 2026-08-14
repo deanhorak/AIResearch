@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or its research artifacts, please cite this repository."
+title: "Utility-Gated Heterogeneous Memory"
+type: software
+version: 0.1.0
+date-released: 2026-08-13
+authors:
+  - family-names: Horak
+    given-names: Dean S.
+repository-code: "https://github.com/deanhorak/AIResearch"
+license: MIT
+keywords:
+  - machine learning
+  - continual learning
+  - predictive memory
+  - PyTorch
+  - CUDA
+abstract: >-
+  A reproducible research prototype for utility-gated heterogeneous predictive
+  memory, including matched neural baselines, episodic and structured memory,
+  adaptive computation, fast weights, and native control-plane probes.

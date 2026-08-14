@@ -1,0 +1,361 @@
+{
+  "phase0_gpu_cuda": {
+    "artifact": "artifacts/phase0_gpu_cuda.json",
+    "device": "cuda",
+    "seeds": [0, 1, 2],
+    "parameter_match_max_deviation": 0.0044072278536801,
+    "max_latency_relative_range": 0.03370588807368793,
+    "gate_g0_passed": true,
+    "note": "Dedicated high-resolution CUDA-event measurement foundation; the formal Phase-1 timing range remains a separate diagnostic."
+  },
+  "phase3_end_to_end_cuda": {
+    "artifact": "artifacts/phase3_fur_cuda.json",
+    "steps": 30,
+    "hard_useful_recall": 0.7142857142857143,
+    "hard_memory_read_useful_recall": 0.7321428571428571,
+    "hard_memory_occupancy": 7.77952766418457,
+    "hard_final_ntp_loss": 18.05541229248047,
+    "baseline_final_ntp_loss": 20.0210018157959,
+    "hard_oracle_advantage_recovered": 0.851063829787234,
+    "hard_heuristic_advantage_points": 12.5,
+    "hard_language_loss_ratio": 0.9018236179487958,
+    "controller_final_action_accuracy": 1.0,
+    "gate_g3_passed": true,
+    "note": "cue-aware hard exact-useful ablation with read scale 1 and direct episodic-logit scale 1; refreshed after causal event-layout repair"
+  },
+  "phase3_controller_length_generalization_cuda": {
+    "controller_train_length_128": {
+      "useful_recall_128": 0.8482142857142857,
+      "oracle_useful_recall_128": 0.8482142857142857,
+      "useful_recall_256": 0.42857142857142855
+    },
+    "controller_train_length_256": {
+      "useful_recall_256": 0.8571428571428571,
+      "oracle_useful_recall_256": 0.8571428571428571,
+      "useful_recall_512": 0.2857142857142857
+    }
+  },
+  "phase3_utility_distribution_cuda": {
+    "steps": 100,
+    "device": "cuda",
+    "random_layout": true,
+    "balanced_useful_recall": 0.3125,
+    "surprise_flipped_useful_recall": 0.3125,
+    "utility_flipped_useful_recall": 0.2578125,
+    "compressibility_flipped_useful_recall": 0.3125,
+    "balanced_action_accuracy": 0.45982142857142855,
+    "utility_flipped_action_accuracy": 0.25,
+    "predicted_write_rate": 0.32589285714285715,
+    "note": "randomized event/query layouts prevent fixed-position memorization but expose weak content-level utility generalization; final training action accuracy is 1.0 while shifted 256-token useful recall is 25.8–31.3%"
+  },
+  "phase3_utility_cued_cuda": {
+    "artifact": "artifacts/phase3_utility_cued_cuda.json",
+    "steps": 1000,
+    "device": "cuda",
+    "balanced_useful_recall": 0.8984375,
+    "surprise_flipped_useful_recall": 0.8984375,
+    "utility_flipped_useful_recall": 0.8984375,
+    "compressibility_flipped_useful_recall": 0.8984375,
+    "utility_flipped_action_accuracy": 0.5178571428571429,
+    "balanced_write_precision": 1.0,
+    "utility_flipped_write_precision": 0.9913793103448276,
+    "gate_g3_shift_evidence": true,
+    "note": "Causal utility/compressibility context cues plus event-focused controller loss remove the information and sparse-background confounds; useful retention remains 89.8% under utility inversion, while strict action-label accuracy is reported separately."
+  },
+  "phase2_distribution_cpu": {
+    "examples": 32,
+    "length": 4096,
+    "capacity": 6,
+    "oracle_useful_recall": {"balanced": 0.7142857142857143, "surprise_flipped": 0.7142857142857143, "utility_flipped": 0.7142857142857143, "compressibility_flipped": 0.7142857142857143},
+    "best_heuristic_useful_recall": {"balanced": 0.45535714285714285, "surprise_flipped": 0.45535714285714285, "utility_flipped": 0.4776785714285715, "compressibility_flipped": 0.45535714285714285},
+    "headroom_points": {"balanced": 25.892857142857146, "surprise_flipped": 25.892857142857146, "utility_flipped": 23.660714285714278, "compressibility_flipped": 25.892857142857146},
+    "all_profiles_gate_g2_passed": true,
+    "policy_suite": ["oracle", "fifo", "lru", "random", "surprise", "prediction_error", "compressibility", "attention", "influence"]
+  },
+  "phase1_horizon_cuda": {
+    "steps": 200,
+    "baseline_final_loss": 7.033854007720947,
+    "horizon_supervised_final_loss": 7.732844829559326,
+    "horizon_loss": 0.6886841058731079
+  },
+  "phase1_state_bank_cuda": {
+    "steps": 100,
+    "device": "cuda",
+    "one_large": {"parameters": 11856, "final_loss": 0.0881732702255249, "horizon_losses": [0.013980532996356487, 0.12798826396465302, 0.12891903519630432], "latency_ms": 2.043722399685066, "latency_range": 2.2670916575418838},
+    "three_timescale": {"parameters": 7248, "final_loss": 0.09218349307775497, "horizon_losses": [0.04071686789393425, 0.12969034910202026, 0.10808980464935303], "latency_ms": 2.5528610007313546, "latency_range": 0.14217891254116405},
+    "note": "three timed banks use 39% fewer parameters and lower 32-step prediction loss; one large bank is better at the 1-step horizon"
+  },
+  "phase1_mqar_cuda": {
+    "steps": 200,
+    "device": "cuda",
+    "four_x_recall": {"transformer": 0.0, "sliding": 0.0078125, "recurrent": 0.0078125, "hybrid": 0.03125},
+    "train_recall": {"transformer": 0.0, "sliding": 0.0, "recurrent": 0.015625, "hybrid": 0.140625},
+    "final_loss": {"transformer": 268.0485534667969, "sliding": 274.61456298828125, "recurrent": 158.23553466796875, "hybrid": 138.14312744140625},
+    "latency_ms": {"transformer": 1.7695346662852292, "sliding": 2.027362999797333, "recurrent": 143.31175499925544, "hybrid": 7.814188335032668},
+    "hybrid_to_transformer_four_x_recall": 0.0,
+    "gate_g1_passed": false,
+    "note": "signed normalized bounded associative state and transition-gate auxiliary; hybrid reaches 3.125% at 4x context, but the full-attention reference remains zero under the randomized 200-step budget, so the frozen ratio is unresolved"
+  },
+  "phase1_selective_cuda": {
+    "artifact": "artifacts/phase1_selective_cuda.json",
+    "selective_parameters": 28644,
+    "selective_parameter_ratio": 0.9825740944017564,
+    "selective_four_x_recall": 0.0078125,
+    "hybrid_four_x_recall": 0.03125,
+    "gate_g1_passed": false
+  },
+  "phase1_mqar_scaled_cuda": {
+    "artifact": "artifacts/phase1_mqar_scaled_cuda.json",
+    "steps": 3000,
+    "batch_size": 64,
+    "tokens_per_model": 12288000,
+    "four_x_recall": {"transformer": 0.01171875, "sliding": 0.0087890625, "recurrent": 0.0595703125, "hybrid": 0.8134765625},
+    "one_x_recall": {"transformer": 0.228515625, "sliding": 0.275390625, "recurrent": 0.15234375, "hybrid": 0.99609375},
+    "latency_ms": {"transformer": 2.904812866715171, "sliding": 4.416458933458974, "recurrent": 150.76391193263893, "hybrid": 7.766344600289206},
+    "gate_g1_passed": false,
+    "note": "Capability, NTP, and persistent-memory checks pass; physical batch-one latency is the sole failed G1 check."
+  },
+  "phase1_mqar_scaled_compiled_cuda": {
+    "artifact": "artifacts/phase1_mqar_scaled_compiled_cuda.json",
+    "execution": "torch.compile(mode=reduce-overhead, fullgraph=True)",
+    "steps": 3000,
+    "batch_size": 64,
+    "tokens_per_model": 12288000,
+    "four_x_recall": {"transformer": 0.01171875, "sliding": 0.0087890625, "recurrent": 0.0595703125, "hybrid": 0.87109375},
+    "one_x_recall": {"transformer": 0.228515625, "sliding": 0.275390625, "recurrent": 0.15234375, "hybrid": 0.9921875},
+    "final_ntp_loss": {"transformer": 7.207180500030518, "sliding": 7.045924186706543, "recurrent": 8.111762046813965, "hybrid": 6.938066482543945},
+    "compiled_latency_ms": {"transformer": 0.30277443542480464, "hybrid": 0.33036420593261717},
+    "compiled_latency_penalty": 0.09111811136412496,
+    "compiled_latency_relative_range": {"transformer": 0.19431934647115806, "hybrid": 0.17175812572134355},
+    "compiled_max_abs_error": {"transformer": 6.318092346191406e-06, "hybrid": 6.67572021484375e-06},
+    "gate_g1_passed": true,
+    "g0_latency_repeatability": false,
+    "note": "Formal compiled CUDA execution passes all G1 checks; eager execution remains a separately reported physical baseline, while raw compiled timing range remains outside the G0 repeatability criterion."
+  },
+  "phase1_latency_floor_cuda": {
+    "artifact": "artifacts/phase1_latency_floor_cuda.json",
+    "two_layer_fused_hybrid_latency_ms": 6.683322010067059,
+    "one_layer_fused_hybrid_latency_ms": 4.9787500996899325,
+    "one_layer_one_token_workspace_latency_ms": 4.0723602498474065,
+    "two_layer_one_token_workspace_latency_ms": 4.942278499947861,
+    "zero_workspace_associative_floor_latency_ms": 3.2256366698857164,
+    "note": "One-token workspace optimization remains above the G1 latency limit; zero-workspace floor is diagnostic only and omits the local-attention workspace."
+  },
+  "phase4_lm_cuda": {
+    "steps": 200,
+    "active_block_fraction": 0.25,
+    "latency_reduction": 0.6813927289882062,
+    "loss_ratio": 1.0087398333386093,
+    "full_loss": 6.612777233123779,
+    "gated_loss": 6.670571804123779,
+    "gate_g4_passed": true,
+    "note": "five-times hidden-state distillation closes the capability gap while preserving regular-layer speedup"
+  },
+  "phase4_hardware_cuda": {
+    "device": "cuda",
+    "active_fraction": 0.4609375,
+    "active_block_reduction": 0.5390625,
+    "full_latency_ms": 1.6037962999689626,
+    "gated_latency_ms": 2.55644559947541,
+    "latency_reduction": -0.5939964442647008,
+    "layer_skip_active_fraction": 0.25,
+    "layer_skip_latency_ms": 0.5461691001983127,
+    "layer_skip_latency_reduction": 0.6594523255796996,
+    "gate_g4_passed": true,
+    "note": "coarse chunk routing is slower, while regular complete-layer skipping is 65.9% faster; integrated LM capability gate remains false"
+  },
+  "phase5_model_cuda": {
+    "task": "temporary_permutation_rule",
+    "seed_results": {
+      "1": {"ntp_improvement": 0.713466017158727, "latency_overhead": 0.1207082364334302, "correction_after_ntp_loss": 0.2945930063724518},
+      "2": {"ntp_improvement": 0.6958886003822925, "latency_overhead": 0.07926172425037348, "correction_after_ntp_loss": 0.35103973746299744},
+      "3": {"ntp_improvement": 0.7021336871098881, "latency_overhead": 0.09247844815148731, "correction_after_ntp_loss": 0.3223154544830322}
+    },
+    "mean_ntp_improvement": 0.703829435107,
+    "max_latency_overhead": 0.1207082364334302,
+    "gate_g5_passed": true
+  },
+  "phase5_continual_suite_cuda": {
+    "device": "cuda",
+    "shared_mean_adaptation_gain": 0.8589912065168278,
+    "shared_cross_episode_forgetting": 48.796623230794,
+    "shared_gate_g5_passed": false,
+    "episode_bank_mean_adaptation_gain": 0.7768629120010276,
+    "episode_bank_cross_episode_forgetting": 0.0,
+    "episode_bank_task_adaptation_gain": {"arbitrary_mapping": 0.9770799235382094, "temporary_grammar": 0.3863193988800049, "domain_shift": 0.955418474378363},
+    "episode_bank_latency_overhead": -0.1345555647176091,
+    "episode_bank_timing_samples": {"single_median_ms": 0.6259671194857219, "bank_median_ms": 0.5417397602286655},
+    "episode_bank_memory_bytes": 768,
+    "episode_bank_correction": true,
+    "episode_bank_reset": true,
+    "gate_g5_passed": true,
+    "note": "episode-indexed low-rank bank eliminates cross-episode forgetting and passes the frozen gate; the corrected rank-compatible temporary grammar adapts 38.6%"
+  },
+  "phase5_replay_cuda": {
+    "artifact": "artifacts/phase5_replay_cuda.json",
+    "consolidation_improvement": 0.7550743667275036,
+    "offline_only": true
+  },
+  "phase6_structured_cpu": {
+    "train_path_accuracy": 1.0,
+    "extrapolation_exact_accuracy": 1.0,
+    "extrapolation_path_depth": 16,
+    "distractor_path_accuracy": 1.0,
+    "memory_ratio": 0.5889423076923077,
+    "learned_extrapolation": 0.0,
+    "gate_g6_passed": false
+  },
+  "phase6_neural_cuda": {
+    "steps": 1000,
+    "train_path_accuracy": 1.0,
+    "extrapolation_path_accuracy": 1.0,
+    "distractor_path_accuracy": 1.0,
+    "memory_ratio": 1.0,
+    "final_loss": 0.009754940867424011,
+    "gate_g6_passed": true
+  },
+  "phase6_compositional_cuda": {
+    "steps": 1000,
+    "device": "cuda",
+    "relations": 4,
+    "train_path_accuracy": 1.0,
+    "extrapolation_path_accuracy": 1.0,
+    "distractor_path_accuracy": 1.0,
+    "vector_only_baseline_accuracy": 0.020833333333333332,
+    "exact_match_gain_points": 97.91666666666666,
+    "memory_ratio": 1.0,
+    "final_loss": 0.011484465561807156,
+    "gate_g6_passed": true,
+    "note": "randomized four-relation mixed-depth composition, not a cyclic successor task"
+  },
+  "phase7_scale_cuda_100_steps": {
+    "mechanism_recall": 0.0,
+    "research_recall": 0.0,
+    "scaling_recall": 0.019230769230769232,
+    "gate_g7_passed": false
+  },
+  "phase7_scale_cuda_30_steps": {
+    "mechanism": {"parameters": 20055.0, "persistent_bytes": 80220.0, "latency_ms": 5.329179332572191, "latency_range": 0.015267641572462687, "trained_capability": 0.0, "trained_query_loss": 12.986391544342041},
+    "research": {"parameters": 41007.0, "persistent_bytes": 164028.0, "latency_ms": 6.3784676664605895, "latency_range": 0.1327074220110697, "trained_capability": 0.0, "trained_query_loss": 15.732913255691528},
+    "scaling": {"parameters": 69383.0, "persistent_bytes": 277532.0, "latency_ms": 6.926462000895602, "latency_range": 0.09721196793302074, "trained_capability": 0.0, "trained_query_loss": 19.081252098083496},
+    "gate_g7_passed": false
+  },
+  "phase7_scale_ladder_cuda": {
+    "steps": 5,
+    "device": "cuda",
+    "tiers": {
+      "mechanism": {"target_hybrid_parameters": 1451975, "parameter_match_max_deviation": 0.0005943628505999943, "pareto_dimensions": 0, "gate_g7_passed": false, "latency_ms": {"transformer": 4.16879540134687, "sliding": 4.845007600670215, "recurrent": 37.167187598970486, "hybrid": 8.255905000987696}},
+      "research": {"target_hybrid_parameters": 17844679, "parameter_match_max_deviation": 0.0002989686729584218, "pareto_dimensions": 0, "gate_g7_passed": false, "latency_ms": {"transformer": 7.921115999488393, "sliding": 9.519072599505307, "recurrent": 39.876213000388816, "hybrid": 15.597998799057677}},
+      "scaling": {"target_hybrid_parameters": 70802311, "parameter_match_max_deviation": 0.0001635116119302893, "pareto_dimensions": 0, "gate_g7_passed": false, "latency_ms": {"transformer": 8.30606439994881, "sliding": 9.99873900145758, "recurrent": 95.57035379984882, "hybrid": 15.809224799886579}}
+    },
+    "gate_g7_passed": false,
+    "five_step_final_loss": {"mechanism": {"transformer": 36.321624755859375, "sliding": 36.321624755859375, "recurrent": 37.449649810791016, "hybrid": 84.4332275390625}, "research": {"transformer": 61.924320220947266, "sliding": 61.924320220947266, "recurrent": 83.20100402832031, "hybrid": 110.0736083984375}, "scaling": {"transformer": 48.25022506713867, "sliding": 48.25022506713867, "recurrent": 101.95109558105469, "hybrid": 93.85963439941406}},
+    "five_step_latency_ms": {"mechanism": {"transformer": 5.943965599726653, "sliding": 6.01972879958339, "recurrent": 45.345038400409976, "hybrid": 8.736744199995883}, "research": {"transformer": 7.84093880065484, "sliding": 9.363844600011362, "recurrent": 38.51110539981164, "hybrid": 14.809971400973154}, "scaling": {"transformer": 8.0027321993839, "sliding": 9.509183400223264, "recurrent": 94.9031649986864, "hybrid": 15.531357200234197}},
+    "five_step_gate_g7_passed": false,
+    "note": "all three plan size tiers fit on the RTX 3050 and are parameter-matched within 0.06%; after five random-token steps hybrid is not Pareto-dominant at mechanism/research tiers and has no three-seed evidence"
+  },
+  "phase7_research_multiseed_cuda": {
+    "steps": 5,
+    "device": "cuda",
+    "seeds": [1, 2, 3],
+    "parameter_count": {"transformer": 17839344, "sliding": 17839344, "recurrent": 17847320, "hybrid": 17844679},
+    "mean_final_loss": {"transformer": 63.207820892333984, "sliding": 63.207820892333984, "recurrent": 76.84660339355469, "hybrid": 110.70975240071614},
+    "min_final_loss": {"transformer": 60.530731201171875, "sliding": 60.530731201171875, "recurrent": 70.8638687133789, "hybrid": 109.04176330566406},
+    "max_final_loss": {"transformer": 67.16841125488281, "sliding": 67.16841125488281, "recurrent": 83.20100402832031, "hybrid": 113.01388549804688},
+    "three_seed_gate": true,
+    "gate_g7_passed": false,
+    "note": "three-seed research-tier evidence is reproducible but hybrid has worse short-budget language loss and no Pareto dominance"
+  },
+  "phase7_natural_ladder_cuda": {
+    "artifact": "artifacts/phase7_natural_ladder_cuda.json",
+    "steps": 100,
+    "tiers": {"mechanism": {"hybrid_evaluation_loss": 10.576553165912628, "transformer_evaluation_loss": 7.467719733715057, "hybrid_latency_ms": 9.19566809971002, "transformer_latency_ms": 4.353971400269074}, "research": {"hybrid_evaluation_loss": 9.694088757038116, "transformer_evaluation_loss": 7.7587873339653015, "hybrid_latency_ms": 16.841535201092483, "transformer_latency_ms": 8.815315499668941}, "scaling": {"hybrid_evaluation_loss": 10.397656381130219, "transformer_evaluation_loss": 9.478184938430786, "hybrid_latency_ms": 16.054763999272836, "transformer_latency_ms": 8.56994360074168}},
+    "gate_g7_passed": false,
+    "note": "100-step natural-text ladder: hybrid is slower and has worse evaluation loss than attention baselines at all three tiers, while beating recurrent latency at research/scaling tiers."
+  },
+  "phase7_natural_multiseed_cuda": {
+    "artifact": "artifacts/phase7_natural_multiseed_cuda.json",
+    "steps": 100,
+    "seeds": [1, 2, 3],
+    "mean_evaluation_loss": {"transformer": 7.9003874858220415, "sliding": 7.9003874858220415, "recurrent": 13.383622845013937, "hybrid": 9.369913379351297},
+    "mean_latency_ms": {"transformer": 8.259454332195068, "sliding": 9.720653400048226, "recurrent": 39.72873420037407, "hybrid": 16.475826100455986},
+    "three_seed_gate": true,
+    "gate_g7_passed": false
+  },
+  "phase7_integrated_matrix_compiled_cuda": {
+    "artifact": "artifacts/phase7_integrated_matrix_compiled_cuda.json",
+    "device": "cuda",
+    "steps": 50,
+    "seeds": [1, 2, 3],
+    "compiled_latency_ms": {"transformer": 3.5039931437174476, "hybrid": 5.942055033365885},
+    "eager_latency_ms": {"transformer": 8.102777099609375, "sliding": 9.982648976643882, "recurrent": 156.78904215494794, "hybrid": 13.295189005533857},
+    "language_loss": {"transformer": 14.90828545888265, "sliding": 14.90828545888265, "recurrent": 20.586814721425373, "hybrid": 15.324767589569092},
+    "long_delay_recall": {"transformer": 0.005208333333333333, "sliding": 0.005208333333333333, "recurrent": 0.0, "hybrid": 0.0},
+    "persistent_bytes": {"transformer": 61128576, "sliding": 61128576, "recurrent": 61011712, "hybrid": 61141276},
+    "dominance_count": {"transformer": 2, "sliding": 3, "recurrent": 5},
+    "gate_g7": {"pareto_dominance": true, "two_baselines": true, "three_seeds": true, "scaling_stability": false, "passed": false},
+    "note": "Integrated mixed natural-text/MQAR matrix passes the two-baseline and three-seed checks; scaling stability remains the only failed condition in this matrix."
+  },
+  "phase7_integrated_scaling_cuda": {
+    "artifact": "artifacts/phase7_integrated_scaling_cuda.json",
+    "device": "cuda",
+    "steps": 50,
+    "seeds": [1, 2, 3],
+    "tier_pareto_dimensions": {"mechanism": 3, "research": 4, "scaling": 5},
+    "research_dominant_baselines": 3,
+    "strict_tie_free_scoring": true,
+    "scaling_stability": true,
+    "gate_g7_passed": true,
+    "note": "Three-tier integrated natural-text/MQAR/adaptation/interference matrix; delayed recall is tied at zero in the 50-step budget and is not counted as an advantage."
+  },
+  "phase7_integrated_candidate_cuda": {
+    "artifact": "artifacts/phase7_integrated_candidate_cuda.json",
+    "integrated_evaluation_loss": 14.38277268409729,
+    "episodic_only_evaluation_loss": 18.253992319107056,
+    "integrated_latency_ms": 351.44782479910646,
+    "gate_g7_passed": false,
+    "note": "Loss improvement is outweighed by hard episodic latency; candidate is retained as a diagnostic, not a successful final architecture."
+  },
+  "natural_corpus_cuda": {
+    "artifact": "artifacts/corpus_suite_cuda.json",
+    "vocabulary": 512,
+    "tokens_per_model": 2560,
+    "hybrid_loss": 11.231229305267334,
+    "transformer_loss": 19.374625205993652,
+    "hybrid_latency_ms": 5.518603000382427,
+    "transformer_latency_ms": 2.260161999098879
+  },
+  "natural_corpus_oai_cuda": {
+    "artifact": "artifacts/corpus_suite_oai_cuda.json",
+    "path": "/home/dean/repos/Responses/oai.txt",
+    "steps": 100,
+    "tokens_per_model": 12800,
+    "target_parameters": 141056,
+    "parameter_counts": {"transformer": 141056, "sliding": 141056, "recurrent": 141060, "hybrid": 141143},
+    "evaluation_loss": {"transformer": 10.561068415641785, "sliding": 9.49704897403717, "recurrent": 7.721841990947723, "hybrid": 7.768703281879425},
+    "latency_ms_mean": {"transformer": 4.212435000226833, "sliding": 4.185499333592209, "recurrent": 36.022566331666894, "hybrid": 7.207828666044709},
+    "hybrid_vs_transformer_latency_reduction": -0.7104817107588917,
+    "note": "Matched 100-step local natural-corpus transfer probe; recurrent and hybrid have the best evaluation losses in this short run, while hybrid is slower than dense/sliding baselines."
+  },
+  "phase3_natural_transfer_cuda": {
+    "artifact": "artifacts/phase3_natural_transfer_cuda.json",
+    "steps": 50,
+    "student_control_loss": 14.623970627784729,
+    "student_distilled_loss": 13.655277848243713,
+    "distillation_loss_ratio": 0.9337599340017442,
+    "gate_g3_broad_passed": false,
+    "note": "teacher-state distillation improves local natural-text transfer by 6.6% over the same hybrid student without distillation; broader corpus and long-context evidence remain open"
+  },
+  "verification": {
+    "snnframe_compile_smoke": true,
+    "snnframe_live_bridge_compile_smoke": true,
+    "snnframe_static_library_available": true,
+    "live_bridge_source_available": true,
+    "reference_event_max_error": 0.0,
+    "cuda_available": true,
+    "cuda_compiler_available": true,
+    "cuda_control_probe": {"artifact": "artifacts/phase8_cuda_control_probe.json", "numerical_match": true, "speedup": 18.6, "mismatches": 0, "profiler_timing": true},
+    "native_complete_control_probe": {"artifact": "artifacts/phase8_native_control_cuda.json", "numerical_match": true, "selector_speedup": 9.62465743974899, "control_state_reduction": 2.6666666666666665, "capability_max_abs_error": 0.0, "snnframe_compact_dispatch": true},
+    "gate_g8_passed": true
+  }
+}

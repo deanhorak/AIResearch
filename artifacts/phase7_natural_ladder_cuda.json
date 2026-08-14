@@ -1,0 +1,32 @@
+{
+  "path": "/home/dean/repos/Responses/oai.txt",
+  "device": "cuda",
+  "steps": 100,
+  "tokens_per_model": 6400,
+  "vocabulary": 512,
+  "tiers": {
+    "mechanism": {
+      "parameter_counts": {"transformer": 1447016, "sliding": 1447016, "recurrent": 1439608, "hybrid": 1443783},
+      "parameter_ratios_to_hybrid": {"transformer": 1.00223926, "sliding": 1.00223926, "recurrent": 0.99710829, "hybrid": 1.0},
+      "evaluation_loss": {"transformer": 7.467719733715057, "sliding": 7.467719733715057, "recurrent": 7.920902192592621, "hybrid": 10.576553165912628},
+      "latency_ms": {"transformer": 4.353971400269074, "sliding": 5.0296735993470065, "recurrent": 42.159651601105, "hybrid": 9.19566809971002},
+      "dominance_dimensions": {"transformer": 1, "sliding": 1, "recurrent": 1}
+    },
+    "research": {
+      "parameter_counts": {"transformer": 17820912, "sliding": 17820912, "recurrent": 17798168, "hybrid": 17820103},
+      "parameter_ratios_to_hybrid": {"transformer": 1.0000454, "sliding": 1.0000454, "recurrent": 0.99876909, "hybrid": 1.0},
+      "evaluation_loss": {"transformer": 7.7587873339653015, "sliding": 7.7587873339653015, "recurrent": 16.416045784950256, "hybrid": 9.694088757038116},
+      "latency_ms": {"transformer": 8.815315499668941, "sliding": 10.630309401312843, "recurrent": 40.028851100214524, "hybrid": 16.841535201092483},
+      "dominance_dimensions": {"transformer": 1, "sliding": 1, "recurrent": 2}
+    },
+    "scaling": {
+      "parameter_counts": {"transformer": 70776912, "sliding": 70776912, "recurrent": 70715584, "hybrid": 70753159},
+      "parameter_ratios_to_hybrid": {"transformer": 1.00033572, "sliding": 1.00033572, "recurrent": 0.99946893, "hybrid": 1.0},
+      "evaluation_loss": {"transformer": 9.478184938430786, "sliding": 9.478184938430786, "recurrent": 24.769808173179626, "hybrid": 10.397656381130219},
+      "latency_ms": {"transformer": 8.56994360074168, "sliding": 10.193811501085293, "recurrent": 96.43025879995548, "hybrid": 16.054763999272836},
+      "dominance_dimensions": {"transformer": 1, "sliding": 1, "recurrent": 2}
+    }
+  },
+  "gate_g7_passed": false,
+  "note": "Matched natural-text ladder: hybrid is slower than attention baselines at all tiers and has worse evaluation loss at all tiers under 100 steps; it is faster than recurrent at research and scaling tiers."
+}

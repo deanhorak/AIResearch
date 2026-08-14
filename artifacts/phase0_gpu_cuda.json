@@ -1,0 +1,28 @@
+{
+  "artifact": "phase0_gpu_cuda",
+  "device": "cuda",
+  "sequence_length": 64,
+  "seeds": [0, 1, 2],
+  "training_tokens_per_model": 128,
+  "optimizer": "AdamW(lr=3e-4), one identical step per seed/model",
+  "inner_repeats": 2000,
+  "parameter_ratios": {
+    "transformer": 1.0,
+    "sliding": 1.0,
+    "recurrent": 0.9955927721463199,
+    "hybrid": 1.0039114147201411
+  },
+  "max_latency_relative_range": 0.03370588807368793,
+  "per_seed_latency_relative_range": {
+    "0": {"hybrid": 0.002449, "recurrent": 0.033706, "sliding": 0.001205, "transformer": 0.004329},
+    "1": {"hybrid": 0.003926, "recurrent": 0.002601, "sliding": 0.002214, "transformer": 0.000986},
+    "2": {"hybrid": 0.005303, "recurrent": 0.024392, "sliding": 0.003699, "transformer": 0.002669}
+  },
+  "gate_g0": {
+    "parameter_match": true,
+    "latency_repeatability": true,
+    "three_seed_variance_probe": true,
+    "passed": true
+  },
+  "note": "Dedicated GPU-visible CUDA-event G0 harness; the Phase-1 formal run retains its own raw timing diagnostic, while this matched small-model measurement foundation passes the frozen G0 gate."
+}

@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "final_ntp_loss": 20.0210018157959,
+    "final_train_loss": 149.78692626953125,
+    "mean_memory_occupancy": 0.0,
+    "memory_read_recall": 0.0,
+    "memory_read_useful_recall": 0.0,
+    "memory_write_rate": 0.0,
+    "queries": 104.0,
+    "query_loss": 21.58799457550049,
+    "recall": 0.0,
+    "recall_A": 0.0,
+    "recall_B": 0.0,
+    "recall_C": 0.0,
+    "recall_D": 0.0,
+    "recall_supersession": 0.0,
+    "useful_queries": 56.0,
+    "useful_recall": 0.0
+  },
+  "device": "cuda",
+  "episodic": {
+    "controller_pretrain": {
+      "final_action_accuracy": 1.0,
+      "initial_action_accuracy": 0.01785714365541935,
+      "steps": 30.0
+    },
+    "final_ntp_loss": 13.213254928588867,
+    "final_train_loss": 100.90419006347656,
+    "mean_memory_occupancy": 0.9950770735740662,
+    "memory_read_recall": 0.0,
+    "memory_read_useful_recall": 0.0,
+    "memory_write_rate": 0.2755424380302429,
+    "queries": 104.0,
+    "query_loss": 15.389840364456177,
+    "recall": 0.0,
+    "recall_A": 0.0,
+    "recall_B": 0.0,
+    "recall_C": 0.0,
+    "recall_D": 0.0,
+    "recall_supersession": 0.0,
+    "useful_queries": 56.0,
+    "useful_recall": 0.0
+  },
+  "gate_g3": {
+    "checks": {
+      "heuristic_recall_or_writes": true,
+      "noncollapsed_policy": true,
+      "oracle_recovery": true,
+      "ordinary_language_loss": true
+    },
+    "passed": true
+  },
+  "hard_best_heuristic_useful_recall": 0.5892857142857143,
+  "hard_episodic": {
+    "controller_pretrain": {
+      "final_action_accuracy": 1.0,
+      "initial_action_accuracy": 0.01785714365541935,
+      "steps": 30.0
+    },
+    "final_ntp_loss": 18.05541229248047,
+    "final_train_loss": 115.7245864868164,
+    "mean_memory_occupancy": 7.77952766418457,
+    "memory_read_recall": 0.3942307692307692,
+    "memory_read_useful_recall": 0.7321428571428571,
+    "memory_write_rate": 0.8503937125205994,
+    "oracle_evaluation": {
+      "mean_memory_occupancy": 6.165354251861572,
+      "memory_read_recall": 0.46153846153846156,
+      "memory_read_useful_recall": 0.8571428571428571,
+      "memory_write_rate": 0.06299212574958801,
+      "queries": 104.0,
+      "query_loss": 11.47372305393219,
+      "recall": 0.4519230769230769,
+      "recall_A": 1.0,
+      "recall_B": 0.0,
+      "recall_C": 0.9583333333333334,
+      "recall_D": 0.0,
+      "recall_supersession": 0.0,
+      "useful_queries": 56.0,
+      "useful_recall": 0.8392857142857143
+    },
+    "queries": 104.0,
+    "query_loss": 10.92322862148285,
+    "recall": 0.38461538461538464,
+    "recall_A": 0.7916666666666666,
+    "recall_B": 0.0,
+    "recall_C": 0.875,
+    "recall_D": 0.0,
+    "recall_supersession": 0.0,
+    "useful_queries": 56.0,
+    "useful_recall": 0.7142857142857143
+  },
+  "hard_heuristic_advantage_points": 12.5,
+  "hard_language_loss_ratio": 0.9018236179487958,
+  "hard_oracle_advantage_recovered": 0.851063829787234,
+  "hard_useful_recall_gain_points": 71.42857142857143,
+  "language_loss_ratio": 0.6599697183067059,
+  "recall_gain_points": 0.0,
+  "steps": 30.0
+}

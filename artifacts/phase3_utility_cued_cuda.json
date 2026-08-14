@@ -1,0 +1,35 @@
+{
+  "device": "cuda",
+  "steps": 1000,
+  "training": {
+    "initial_action_accuracy": 0.0714285746216774,
+    "final_action_accuracy": 1.0
+  },
+  "evaluations": {
+    "balanced": {
+      "event_action_accuracy": 0.9419642857142857,
+      "useful_event_recall": 0.8984375,
+      "write_precision": 1.0,
+      "predicted_write_rate": 0.5133928571428571
+    },
+    "surprise_flipped": {
+      "event_action_accuracy": 0.9419642857142857,
+      "useful_event_recall": 0.8984375,
+      "write_precision": 1.0,
+      "predicted_write_rate": 0.5133928571428571
+    },
+    "utility_flipped": {
+      "event_action_accuracy": 0.5178571428571429,
+      "useful_event_recall": 0.8984375,
+      "write_precision": 0.9913793103448276,
+      "predicted_write_rate": 0.5178571428571429
+    },
+    "compressibility_flipped": {
+      "event_action_accuracy": 0.9419642857142857,
+      "useful_event_recall": 0.8984375,
+      "write_precision": 1.0,
+      "predicted_write_rate": 0.5133928571428571
+    }
+  },
+  "note": "Cue-conditioned controller probe: utility and compressibility are exposed only through causal event-context tokens; event-focused training removes sparse-background dominance. Utility-shift useful recall is 89.8%, while action labels remain intentionally stricter than the useful-retention metric."
+}

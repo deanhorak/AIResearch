@@ -1,0 +1,649 @@
+{
+  "runs": [
+    {
+      "config": {
+        "batch_size": 8,
+        "device": "cuda",
+        "episodic_slots": 0,
+        "eval_examples": 8,
+        "eval_lengths": [
+          64,
+          128
+        ],
+        "ff_width": 256,
+        "heads": 4,
+        "layers": 1,
+        "learning_rate": 0.0003,
+        "local_window": 32,
+        "ntp_weight": 0.25,
+        "query_weight": 4.0,
+        "seed": 1,
+        "steps": 50,
+        "train_length": 64,
+        "vocab_size": 128,
+        "width": 32
+      },
+      "device": "cuda",
+      "parameter_ratios": {
+        "hybrid": 1.0006489071038251,
+        "recurrent": 1.0,
+        "sliding": 1.0,
+        "transformer": 1.0
+      },
+      "results": {
+        "hybrid": {
+          "evaluations": {
+            "128": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 14.926926732063293,
+              "recall": 0.019230769230769232,
+              "recall_A": 0.0,
+              "recall_B": 0.041666666666666664,
+              "recall_C": 0.041666666666666664,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 15.268478274345398,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 68.282470703125,
+          "initial_train_loss": 74.5984115600586,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 5.331008000212023,
+            "latency_ms_mean": 5.087431600259151,
+            "latency_ms_min": 5.011208002542844,
+            "latency_ms_relative_range": 0.06286079554423661,
+            "parameters": 29299.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "hybrid",
+          "parameters": 29299,
+          "persistent_parameter_bytes": 117196
+        },
+        "recurrent": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 7.790116786956787,
+              "recall": 0.009615384615384616,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.041666666666666664,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 8.475635528564453,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 37.48577880859375,
+          "initial_train_loss": 65.80675506591797,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 36.906392000673804,
+            "latency_ms_mean": 36.696325000957586,
+            "latency_ms_min": 36.559563002811046,
+            "latency_ms_relative_range": 0.009451327833337743,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 21062144.0,
+            "sequence_length": 64.0
+          },
+          "model": "recurrent",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "sliding": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 20.744088649749756,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 17.686729311943054,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 82.04786682128906,
+          "initial_train_loss": 98.8554458618164,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.93619200217654,
+            "latency_ms_mean": 1.9158686009177472,
+            "latency_ms_min": 1.9072780014539603,
+            "latency_ms_relative_range": 0.015091849570857394,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 20534784.0,
+            "sequence_length": 64.0
+          },
+          "model": "sliding",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "transformer": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 20.720726013183594,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 17.691469192504883,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 82.1847152709961,
+          "initial_train_loss": 98.84695434570312,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.6736620018491521,
+            "latency_ms_mean": 1.6710358002455905,
+            "latency_ms_min": 1.6663990027154796,
+            "latency_ms_relative_range": 0.004346405464565828,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 20534784.0,
+            "sequence_length": 64.0
+          },
+          "model": "transformer",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        }
+      },
+      "target_parameters": 29280
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "device": "cuda",
+        "episodic_slots": 0,
+        "eval_examples": 8,
+        "eval_lengths": [
+          64,
+          128
+        ],
+        "ff_width": 256,
+        "heads": 4,
+        "layers": 1,
+        "learning_rate": 0.0003,
+        "local_window": 32,
+        "ntp_weight": 0.25,
+        "query_weight": 4.0,
+        "seed": 2,
+        "steps": 50,
+        "train_length": 64,
+        "vocab_size": 128,
+        "width": 32
+      },
+      "device": "cuda",
+      "parameter_ratios": {
+        "hybrid": 1.0006489071038251,
+        "recurrent": 1.0,
+        "sliding": 1.0,
+        "transformer": 1.0
+      },
+      "results": {
+        "hybrid": {
+          "evaluations": {
+            "128": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 15.054093599319458,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 13.947784185409546,
+              "recall": 0.009615384615384616,
+              "recall_A": 0.041666666666666664,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 61.58659744262695,
+          "initial_train_loss": 72.04297637939453,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 12.371644999802811,
+            "latency_ms_mean": 6.600082600925816,
+            "latency_ms_min": 5.016515002353117,
+            "latency_ms_relative_range": 1.1143996889399483,
+            "parameters": 29299.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "hybrid",
+          "parameters": 29299,
+          "persistent_parameter_bytes": 117196
+        },
+        "recurrent": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 6.887253999710083,
+              "recall": 0.009615384615384616,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.041666666666666664,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 6.935338377952576,
+              "recall": 0.009615384615384616,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.041666666666666664,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 28.810413360595703,
+          "initial_train_loss": 57.717952728271484,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 36.97679100150708,
+            "latency_ms_mean": 36.892311799601885,
+            "latency_ms_min": 36.76265999820316,
+            "latency_ms_relative_range": 0.005804217541776,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "recurrent",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "sliding": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 18.320425510406494,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 18.34623396396637,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 72.60505676269531,
+          "initial_train_loss": 92.78376770019531,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.985918999707792,
+            "latency_ms_mean": 1.935131000209367,
+            "latency_ms_min": 1.9169169972883537,
+            "latency_ms_relative_range": 0.0356575355425409,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "sliding",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "transformer": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 18.197192430496216,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 18.342427253723145,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 72.59160614013672,
+          "initial_train_loss": 92.87383270263672,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.7209430006914772,
+            "latency_ms_mean": 1.7073247996449936,
+            "latency_ms_min": 1.6904240001167636,
+            "latency_ms_relative_range": 0.017875333727395883,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "transformer",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        }
+      },
+      "target_parameters": 29280
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "device": "cuda",
+        "episodic_slots": 0,
+        "eval_examples": 8,
+        "eval_lengths": [
+          64,
+          128
+        ],
+        "ff_width": 256,
+        "heads": 4,
+        "layers": 1,
+        "learning_rate": 0.0003,
+        "local_window": 32,
+        "ntp_weight": 0.25,
+        "query_weight": 4.0,
+        "seed": 3,
+        "steps": 50,
+        "train_length": 64,
+        "vocab_size": 128,
+        "width": 32
+      },
+      "device": "cuda",
+      "parameter_ratios": {
+        "hybrid": 1.0006489071038251,
+        "recurrent": 1.0,
+        "sliding": 1.0,
+        "transformer": 1.0
+      },
+      "results": {
+        "hybrid": {
+          "evaluations": {
+            "128": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 15.083752632141113,
+              "recall": 0.019230769230769232,
+              "recall_A": 0.041666666666666664,
+              "recall_B": 0.041666666666666664,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "mean_memory_occupancy": 0.0,
+              "memory_write_rate": 0.0,
+              "queries": 104.0,
+              "query_loss": 15.36526644229889,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 62.013893127441406,
+          "initial_train_loss": 73.09521484375,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 5.073434997029835,
+            "latency_ms_mean": 4.999320600472856,
+            "latency_ms_min": 4.90679600261501,
+            "latency_ms_relative_range": 0.03333232807655176,
+            "parameters": 29299.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "hybrid",
+          "parameters": 29299,
+          "persistent_parameter_bytes": 117196
+        },
+        "recurrent": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 7.561295211315155,
+              "recall": 0.028846153846153848,
+              "recall_A": 0.0,
+              "recall_B": 0.041666666666666664,
+              "recall_C": 0.08333333333333333,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 7.399303197860718,
+              "recall": 0.009615384615384616,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.041666666666666664,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 31.366239547729492,
+          "initial_train_loss": 61.70436477661133,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 36.080175999813946,
+            "latency_ms_mean": 35.89761240000371,
+            "latency_ms_min": 35.79117499975837,
+            "latency_ms_relative_range": 0.008050702560250155,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "recurrent",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "sliding": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 20.298258543014526,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 17.51751136779785,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 75.00352478027344,
+          "initial_train_loss": 95.75524139404297,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.9445039979473222,
+            "latency_ms_mean": 1.9233562001318205,
+            "latency_ms_min": 1.9035779987461865,
+            "latency_ms_relative_range": 0.021278429444494356,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "sliding",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        },
+        "transformer": {
+          "evaluations": {
+            "128": {
+              "queries": 104.0,
+              "query_loss": 20.19001269340515,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            },
+            "64": {
+              "queries": 104.0,
+              "query_loss": 17.534743309020996,
+              "recall": 0.0,
+              "recall_A": 0.0,
+              "recall_B": 0.0,
+              "recall_C": 0.0,
+              "recall_D": 0.0,
+              "recall_supersession": 0.0
+            }
+          },
+          "final_train_loss": 75.23077392578125,
+          "initial_train_loss": 95.89663696289062,
+          "measurement": {
+            "batch": 1.0,
+            "latency_ms_max": 1.6902139977901243,
+            "latency_ms_mean": 1.6766649998317007,
+            "latency_ms_min": 1.6564810030104127,
+            "latency_ms_relative_range": 0.02011910237471267,
+            "parameters": 29280.0,
+            "peak_vram_bytes": 29537280.0,
+            "sequence_length": 64.0
+          },
+          "model": "transformer",
+          "parameters": 29280,
+          "persistent_parameter_bytes": 117120
+        }
+      },
+      "target_parameters": 29280
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "summary": {
+    "hybrid": {
+      "128": {
+        "max_recall": 0.019230769230769232,
+        "mean_recall": 0.012820512820512822,
+        "min_recall": 0.0,
+        "seed_count": 3
+      },
+      "64": {
+        "max_recall": 0.009615384615384616,
+        "mean_recall": 0.0032051282051282055,
+        "min_recall": 0.0,
+        "seed_count": 3
+      }
+    },
+    "recurrent": {
+      "128": {
+        "max_recall": 0.028846153846153848,
+        "mean_recall": 0.016025641025641028,
+        "min_recall": 0.009615384615384616,
+        "seed_count": 3
+      },
+      "64": {
+        "max_recall": 0.009615384615384616,
+        "mean_recall": 0.006410256410256411,
+        "min_recall": 0.0,
+        "seed_count": 3
+      }
+    },
+    "sliding": {
+      "128": {
+        "max_recall": 0.0,
+        "mean_recall": 0.0,
+        "min_recall": 0.0,
+        "seed_count": 3
+      },
+      "64": {
+        "max_recall": 0.0,
+        "mean_recall": 0.0,
+        "min_recall": 0.0,
+        "seed_count": 3
+      }
+    },
+    "transformer": {
+      "128": {
+        "max_recall": 0.0,
+        "mean_recall": 0.0,
+        "min_recall": 0.0,
+        "seed_count": 3
+      },
+      "64": {
+        "max_recall": 0.0,
+        "mean_recall": 0.0,
+        "min_recall": 0.0,
+        "seed_count": 3
+      }
+    }
+  }
+}

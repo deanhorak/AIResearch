@@ -1,0 +1,20 @@
+{
+  "device": "cuda",
+  "steps": 3000,
+  "batch_size": 64,
+  "tokens_per_model": 12288000,
+  "ntp_weight": 0.25,
+  "query_weight": 4.0,
+  "parameter_counts": {"transformer": 116480, "sliding": 116480, "recurrent": 116484, "hybrid": 116471},
+  "parameter_ratios": {"transformer": 1.0, "sliding": 1.0, "recurrent": 1.0000343406593406, "hybrid": 0.9999227335164835},
+  "one_x_recall": {"transformer": 0.228515625, "sliding": 0.275390625, "recurrent": 0.15234375, "hybrid": 0.99609375},
+  "four_x_recall": {"transformer": 0.01171875, "sliding": 0.0087890625, "recurrent": 0.0595703125, "hybrid": 0.8134765625},
+  "final_ntp_loss": {"transformer": 7.207180500030518, "sliding": 7.045924186706543, "recurrent": 8.111762046813965, "hybrid": 6.681947231292725},
+  "final_query_loss": {"transformer": 2.4326624870300293, "sliding": 2.8413150310516357, "recurrent": 3.294807195663452, "hybrid": 0.04060599207878113},
+  "latency_ms": {"transformer": 2.904812866715171, "sliding": 4.416458933458974, "recurrent": 150.76391193263893, "hybrid": 7.766344600289206},
+  "persistent_bytes": {"transformer": 465920, "sliding": 465920, "recurrent": 465936, "hybrid": 465884},
+  "hybrid_to_transformer_four_x_recall": 69.41666666666667,
+  "gate_g1_checks": {"long_context_score": true, "next_token_loss": true, "persistent_memory": true, "batch_one_latency": false},
+  "gate_g1_passed": false,
+  "note": "Authoritative higher-throughput Phase-1 comparison with sinusoidal positions, matched parameter budgets, 12.288M tokens/model, and explicit 1x/4x recall. Hybrid capability passes the frozen threshold; physical batch-one latency remains the sole failed G1 check."
+}

@@ -1,0 +1,10 @@
+{
+  "device": "cpu",
+  "episodes": 1,
+  "adapted_fast_loss": 1.701052188873291,
+  "base_loss_before_replay": 42.23923110961914,
+  "base_loss_after_replay": 10.345470428466797,
+  "consolidation_improvement": 0.7550743667275036,
+  "offline_only": true,
+  "note": "Explicit replay/consolidation after episode reset; no automatic slow-weight consolidation is enabled."
+}

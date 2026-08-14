@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "matched_target_parameters": 116480,
+  "transformer_latency_ms": 3.0102131698367884,
+  "two_layer_fused_hybrid_latency_ms": 6.683322010067059,
+  "one_layer_fused_hybrid_latency_ms": 4.9787500996899325,
+  "one_layer_one_token_workspace_latency_ms": 4.0723602498474065,
+  "two_layer_one_token_workspace_latency_ms": 4.942278499947861,
+  "zero_workspace_associative_floor_latency_ms": 3.2256366698857164,
+  "zero_workspace_parameters": 106823,
+  "note": "The one-token workspace uses an exact value-only local-attention kernel but remains above the 15% G1 latency limit; the zero-workspace floor is not a valid final G1 architecture because it omits the local-attention workspace."
+}

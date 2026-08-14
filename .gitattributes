@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.c text
+*.cc text
+*.cpp text
+*.cu text
+*.h text
+*.hpp text
+*.json text
+*.md text
+*.py text diff=python
+*.toml text
+*.yml text
+*.yaml text

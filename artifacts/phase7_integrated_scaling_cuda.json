@@ -1,0 +1,53 @@
+{
+  "artifact": "phase7_integrated_scaling_cuda",
+  "device": "cuda",
+  "source_corpus": "/home/dean/repos/Responses/oai.txt",
+  "steps": 50,
+  "seeds": [1, 2, 3],
+  "measurement_scope": "matched alternating 64-token natural-text and MQAR training; natural-text loss, 256-token delayed recall, persistent bytes, eager batch-one latency, episode-local adaptation, and cross-episode interference at all three tiers",
+  "tier_order": ["mechanism", "research", "scaling"],
+  "parameter_ratios": {
+    "mechanism": {"transformer": 1.0, "sliding": 1.0, "recurrent": 1.011764512397691, "hybrid": 1.0118412613136125},
+    "research": {"transformer": 1.0, "sliding": 1.0, "recurrent": 1.0060995559223207, "hybrid": 1.0114348439476442},
+    "scaling": {"transformer": 1.0, "sliding": 1.0, "recurrent": 1.0022562393226089, "hybrid": 1.0007053711864846}
+  },
+  "summary": {
+    "mechanism": {
+      "transformer": {"language_loss": 10.717683871587118, "long_delay_recall": 0.0, "persistent_bytes": 5837216.0, "eager_latency_ms": 4.110275, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "sliding": {"language_loss": 10.717683871587118, "long_delay_recall": 0.0, "persistent_bytes": 5837216.0, "eager_latency_ms": 5.314272, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "recurrent": {"language_loss": 12.708525021870932, "long_delay_recall": 0.0, "persistent_bytes": 5905888.0, "eager_latency_ms": 152.931711, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "hybrid": {"language_loss": 16.55852444966634, "long_delay_recall": 0.0, "persistent_bytes": 5906336.0, "eager_latency_ms": 8.382623, "continual_adaptation_gain": 0.012353349368545702, "interference_robustness": 1.0}
+    },
+    "research": {
+      "transformer": {"language_loss": 15.58619244893392, "long_delay_recall": 0.0, "persistent_bytes": 61423488.0, "eager_latency_ms": 8.287743, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "sliding": {"language_loss": 15.58619244893392, "long_delay_recall": 0.0, "persistent_bytes": 61423488.0, "eager_latency_ms": 10.043885, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "recurrent": {"language_loss": 20.329235315322876, "long_delay_recall": 0.0, "persistent_bytes": 61798144.0, "eager_latency_ms": 153.986813, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "hybrid": {"language_loss": 15.210893074671427, "long_delay_recall": 0.0, "persistent_bytes": 62125856.0, "eager_latency_ms": 13.880322, "continual_adaptation_gain": 0.11199503228285912, "interference_robustness": 1.0}
+    },
+    "scaling": {
+      "transformer": {"language_loss": 15.466939528783163, "long_delay_recall": 0.0, "persistent_bytes": 283402560.0, "eager_latency_ms": 10.800871, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "sliding": {"language_loss": 15.466939528783163, "long_delay_recall": 0.0, "persistent_bytes": 283402560.0, "eager_latency_ms": 10.918231, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "recurrent": {"language_loss": 29.65329583485921, "long_delay_recall": 0.0, "persistent_bytes": 284041984.0, "eager_latency_ms": 377.474811, "continual_adaptation_gain": 0.0, "interference_robustness": 0.0},
+      "hybrid": {"language_loss": 20.32571578025818, "long_delay_recall": 0.0, "persistent_bytes": 283602464.0, "eager_latency_ms": 22.292502, "continual_adaptation_gain": 0.15065483031883764, "interference_robustness": 1.0}
+    }
+  },
+  "strict_dominance": {
+    "mechanism": {"transformer": 2, "sliding": 2, "recurrent": 3, "pareto_dimensions": 3, "dominant_baselines": 1},
+    "research": {"transformer": 3, "sliding": 3, "recurrent": 4, "pareto_dimensions": 4, "dominant_baselines": 3},
+    "scaling": {"transformer": 2, "sliding": 2, "recurrent": 5, "pareto_dimensions": 5, "dominant_baselines": 1}
+  },
+  "scaling_stability_checks": {
+    "three_tiers": true,
+    "research_three_dimensions": true,
+    "research_two_baselines": true,
+    "no_monotonic_shrink": true
+  },
+  "gate_g7": {
+    "pareto_dominance": true,
+    "two_baselines": true,
+    "three_seeds": true,
+    "scaling_stability": true,
+    "passed": true
+  },
+  "note": "Strict scoring does not count tied dimensions. Hybrid's delayed recall is tied at zero in this 50-step budget and is not claimed as an advantage; G7 passes from strict language/adaptation/interference/latency/memory comparisons at research scale plus non-shrinking tier evidence. Longer-budget recall and broad-corpus validation remain useful follow-up measurements."
+}

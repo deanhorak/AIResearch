@@ -1,0 +1,138 @@
+{
+  "config": {
+    "batch_size": 16,
+    "device": "cuda",
+    "episodic_slots": 0,
+    "eval_examples": 16,
+    "eval_lengths": [
+      64,
+      128
+    ],
+    "ff_width": 256,
+    "heads": 4,
+    "layers": 1,
+    "learning_rate": 0.0003,
+    "local_window": 32,
+    "ntp_weight": 0.0,
+    "query_weight": 1.0,
+    "seed": 11,
+    "steps": 200,
+    "train_length": 64,
+    "vocab_size": 128,
+    "width": 32
+  },
+  "device": "cuda",
+  "hybrid_dominated_baselines": 0,
+  "parameter_ratios": {
+    "hybrid": 0.9994193989071039,
+    "recurrent": 1.0
+  },
+  "pareto": {
+    "hybrid": {
+      "capability": 0.004807692307692308,
+      "latency_ms": 5.244990599749144,
+      "memory_writes": 0.0,
+      "persistent_bytes": 117052.0
+    },
+    "recurrent": {
+      "capability": 0.02403846153846154,
+      "latency_ms": 36.72219860018231,
+      "memory_writes": 0.0,
+      "persistent_bytes": 117120.0
+    }
+  },
+  "pareto_context_length": 128,
+  "results": {
+    "hybrid": {
+      "evaluations": {
+        "128": {
+          "mean_memory_occupancy": 0.0,
+          "memory_write_rate": 0.0,
+          "queries": 208.0,
+          "query_loss": 6.3450570702552795,
+          "recall": 0.004807692307692308,
+          "recall_A": 0.0,
+          "recall_B": 0.0,
+          "recall_C": 0.020833333333333332,
+          "recall_D": 0.0,
+          "recall_supersession": 0.0
+        },
+        "64": {
+          "mean_memory_occupancy": 0.0,
+          "memory_write_rate": 0.0,
+          "queries": 208.0,
+          "query_loss": 6.141439288854599,
+          "recall": 0.004807692307692308,
+          "recall_A": 0.0,
+          "recall_B": 0.020833333333333332,
+          "recall_C": 0.0,
+          "recall_D": 0.0,
+          "recall_supersession": 0.0
+        }
+      },
+      "final_train_loss": 6.073570728302002,
+      "initial_train_loss": 12.517824172973633,
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 0.9027940069818213,
+        "estimated_joules_per_token": 0.0028212312718181917,
+        "latency_ms_max": 5.327038998075295,
+        "latency_ms_mean": 5.244990599749144,
+        "latency_ms_min": 5.166684997675475,
+        "latency_ms_relative_range": 0.030572790808717536,
+        "parameters": 29263.0,
+        "peak_vram_bytes": 32336384.0,
+        "power_watts_after": 34.4,
+        "power_watts_before": 34.45,
+        "sequence_length": 64.0
+      },
+      "model": "hybrid",
+      "parameters": 29263,
+      "persistent_parameter_bytes": 117052
+    },
+    "recurrent": {
+      "evaluations": {
+        "128": {
+          "queries": 208.0,
+          "query_loss": 5.169407099485397,
+          "recall": 0.02403846153846154,
+          "recall_A": 0.020833333333333332,
+          "recall_B": 0.041666666666666664,
+          "recall_C": 0.041666666666666664,
+          "recall_D": 0.0,
+          "recall_supersession": 0.0
+        },
+        "64": {
+          "queries": 208.0,
+          "query_loss": 5.3717761635780334,
+          "recall": 0.0,
+          "recall_A": 0.0,
+          "recall_B": 0.0,
+          "recall_C": 0.0,
+          "recall_D": 0.0,
+          "recall_supersession": 0.0
+        }
+      },
+      "final_train_loss": 5.189815998077393,
+      "initial_train_loss": 13.386445999145508,
+      "measurement": {
+        "batch": 1.0,
+        "estimated_joules": 6.284086235456198,
+        "estimated_joules_per_token": 0.019637769485800618,
+        "latency_ms_max": 37.22607199961203,
+        "latency_ms_mean": 36.72219860018231,
+        "latency_ms_min": 36.429677998967236,
+        "latency_ms_relative_range": 0.02168699127510415,
+        "parameters": 29280.0,
+        "peak_vram_bytes": 24617984.0,
+        "power_watts_after": 34.21,
+        "power_watts_before": 34.24,
+        "sequence_length": 64.0
+      },
+      "model": "recurrent",
+      "parameters": 29280,
+      "persistent_parameter_bytes": 117120
+    }
+  },
+  "target_parameters": 29280
+}

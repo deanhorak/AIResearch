@@ -1,0 +1,40 @@
+{
+  "device": "cuda",
+  "path": "/home/dean/repos/Responses/oai.txt",
+  "vocabulary": 512,
+  "target_parameters": 141056,
+  "steps": 100,
+  "tokens_per_model": 12800,
+  "evaluation_batches": 8,
+  "parameters": {
+    "transformer": 141056,
+    "sliding": 141056,
+    "recurrent": 141060,
+    "hybrid": 141143
+  },
+  "evaluation_loss": {
+    "transformer": 10.561068415641785,
+    "sliding": 9.49704897403717,
+    "recurrent": 7.721841990947723,
+    "hybrid": 7.768703281879425
+  },
+  "final_train_loss": {
+    "transformer": 11.802063941955566,
+    "sliding": 10.611185073852539,
+    "recurrent": 8.98640251159668,
+    "hybrid": 8.544150352478027
+  },
+  "latency_ms_mean": {
+    "transformer": 4.212435000226833,
+    "sliding": 4.185499333592209,
+    "recurrent": 36.022566331666894,
+    "hybrid": 7.207828666044709
+  },
+  "estimated_joules_per_token": {
+    "transformer": 0.002400429757160509,
+    "sliding": 0.002383118683064064,
+    "recurrent": 0.02053849133503945,
+    "hybrid": 0.004235162452915802
+  },
+  "note": "Matched 100-step local natural-corpus transfer probe; this is evidence of harness execution and relative behavior, not a corpus-scale language claim."
+}

@@ -1,0 +1,85 @@
+{
+  "artifact": "phase7_integrated_matrix_compiled_cuda",
+  "device": "cuda",
+  "source_corpus": "/home/dean/repos/Responses/oai.txt",
+  "steps": 50,
+  "seeds": [1, 2, 3],
+  "parameter_ratios": {
+    "transformer": 1.0,
+    "sliding": 1.0,
+    "recurrent": 0.9980882263640495,
+    "hybrid": 1.0002077588066176
+  },
+  "measurement_scope": {
+    "training": "matched alternating 64-token natural-text and MQAR batches",
+    "evaluation": "natural-text loss plus 256-token, 8-pair/8-query delayed recall",
+    "compiled_models": ["transformer", "hybrid"],
+    "eager_models": ["transformer", "sliding", "recurrent", "hybrid"],
+    "compiled_execution": "torch.compile(mode=reduce-overhead, fullgraph=True)",
+    "pareto_latency": "compiled latency for Transformer/hybrid; eager latency for sliding/recurrent"
+  },
+  "summary": {
+    "transformer": {
+      "language_loss": 14.90828545888265,
+      "long_delay_recall": 0.005208333333333333,
+      "persistent_bytes": 61128576.0,
+      "eager_latency_ms": 8.102777099609375,
+      "compiled_latency_ms": 3.5039931437174476,
+      "latency_ms_for_pareto": 3.5039931437174476,
+      "continual_adaptation_gain": 0.0,
+      "interference_robustness": 0.0,
+      "seed_count": 3
+    },
+    "sliding": {
+      "language_loss": 14.90828545888265,
+      "long_delay_recall": 0.005208333333333333,
+      "persistent_bytes": 61128576.0,
+      "eager_latency_ms": 9.982648976643882,
+      "compiled_latency_ms": null,
+      "latency_ms_for_pareto": 9.982648976643882,
+      "continual_adaptation_gain": 0.0,
+      "interference_robustness": 0.0,
+      "seed_count": 3
+    },
+    "recurrent": {
+      "language_loss": 20.586814721425373,
+      "long_delay_recall": 0.0,
+      "persistent_bytes": 61011712.0,
+      "eager_latency_ms": 156.78904215494794,
+      "compiled_latency_ms": null,
+      "latency_ms_for_pareto": 156.78904215494794,
+      "continual_adaptation_gain": 0.0,
+      "interference_robustness": 0.0,
+      "seed_count": 3
+    },
+    "hybrid": {
+      "language_loss": 15.324767589569092,
+      "long_delay_recall": 0.0,
+      "persistent_bytes": 61141276.0,
+      "eager_latency_ms": 13.295189005533857,
+      "compiled_latency_ms": 5.942055033365885,
+      "latency_ms_for_pareto": 5.942055033365885,
+      "continual_adaptation_gain": 0.19816075334804126,
+      "interference_robustness": 1.0,
+      "seed_count": 3
+    }
+  },
+  "per_seed_compiled_latency_ms": {
+    "1": {"transformer": 3.4969482116699218, "hybrid": 5.9366162109375},
+    "2": {"transformer": 3.4931893615722656, "hybrid": 5.953946350097655},
+    "3": {"transformer": 3.521841857910156, "hybrid": 5.935602539062501}
+  },
+  "dominance": {
+    "transformer": {"count": 2, "language_loss": false, "long_delay_recall": false, "persistent_bytes": false, "latency_ms_for_pareto": false, "continual_adaptation_gain": true, "interference_robustness": true},
+    "sliding": {"count": 3, "language_loss": false, "long_delay_recall": false, "persistent_bytes": false, "latency_ms_for_pareto": true, "continual_adaptation_gain": true, "interference_robustness": true},
+    "recurrent": {"count": 4, "language_loss": true, "long_delay_recall": false, "persistent_bytes": false, "latency_ms_for_pareto": true, "continual_adaptation_gain": true, "interference_robustness": true}
+  },
+  "gate_g7": {
+    "pareto_dominance": true,
+    "two_baselines": true,
+    "three_seeds": true,
+    "scaling_stability": false,
+    "passed": false
+  },
+  "note": "Three-seed integrated research-tier matrix uses strict Pareto scoring: tied dimensions are not wins. It passes the two-baseline and seed checks; the matched three-tier continuation is recorded in artifacts/phase7_integrated_scaling_cuda.json."
+}

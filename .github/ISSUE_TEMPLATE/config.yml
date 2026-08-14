@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reproducibility guide
+    url: https://github.com/deanhorak/AIResearch/blob/main/docs/REPRODUCIBILITY.md
+    about: Check setup, CUDA, native, and artifact guidance first.

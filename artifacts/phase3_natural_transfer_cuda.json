@@ -1,0 +1,13 @@
+{
+  "path": "/home/dean/repos/Responses/oai.txt",
+  "device": "cuda",
+  "steps": 50,
+  "vocabulary": 512,
+  "sequence_length": 64,
+  "parameters": {"teacher": 136960, "student_control": 332272, "student_distilled": 332272},
+  "evaluation_loss": {"teacher": 15.0312340259552, "student_control": 14.623970627784729, "student_distilled": 13.655277848243713},
+  "distillation_loss_ratio": 0.9337599340017442,
+  "student_control_latency_ms": 111.38008979905862,
+  "student_distilled_latency_ms": 111.2249031997635,
+  "note": "Natural-text teacher-state transfer improves the bounded hybrid student over an identical no-distillation control in this fixed-token local-corpus probe; it is not a broad language-model claim."
+}

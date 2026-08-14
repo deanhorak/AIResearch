@@ -1,0 +1,16 @@
+{
+  "device": "cuda",
+  "shared_mean_adaptation_gain": 0.8589912065168278,
+  "shared_cross_episode_forgetting": 48.796623230794,
+  "shared_gate_g5_passed": false,
+  "episode_bank_mean_adaptation_gain": 0.7768629120010276,
+  "episode_bank_cross_episode_forgetting": 0.0,
+  "episode_bank_task_adaptation_gain": {"arbitrary_mapping": 0.9770799235382094, "temporary_grammar": 0.3863193988800049, "domain_shift": 0.955418474378363},
+  "episode_bank_latency_overhead": -0.1345555647176091,
+  "episode_bank_timing_samples": {"single_ms": [0.5935791499359766, 0.6312121197697707, 0.6259671194857219], "bank_ms": [0.6356372496520635, 0.5417397602286655, 0.43419890018412843], "single_median_ms": 0.6259671194857219, "bank_median_ms": 0.5417397602286655},
+  "episode_bank_memory_bytes": 768,
+  "episode_bank_correction": true,
+  "episode_bank_reset": true,
+  "gate_g5_passed": true,
+  "note": "The temporary-grammar fixture is a rank-compatible four-symbol rule; timing uses median-of-three 100-repeat CUDA measurements."
+}

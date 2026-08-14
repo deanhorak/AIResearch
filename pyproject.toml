@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utility-gated-memory"
+version = "0.1.0"
+description = "A reproducible prototype for utility-gated heterogeneous predictive memory."
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Dean S. Horak", email = "dean.horak@gmail.com"}]
+keywords = ["machine-learning", "memory", "continual-learning", "pytorch", "cuda", "neuroscience"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/deanhorak/AIResearch"
+Repository = "https://github.com/deanhorak/AIResearch"
+Issues = "https://github.com/deanhorak/AIResearch/issues"
+Changelog = "https://github.com/deanhorak/AIResearch/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ughm = "ughm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ughm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

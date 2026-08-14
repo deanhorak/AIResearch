@@ -1,0 +1,14 @@
+{
+  "path": "/home/dean/repos/Responses/oai.txt",
+  "device": "cuda",
+  "steps": 100,
+  "seeds": [1, 2, 3],
+  "parameter_count": {"transformer": 17820912, "sliding": 17820912, "recurrent": 17798168, "hybrid": 17820103},
+  "mean_evaluation_loss": {"transformer": 7.9003874858220415, "sliding": 7.9003874858220415, "recurrent": 13.383622845013937, "hybrid": 9.369913379351297},
+  "min_evaluation_loss": {"transformer": 7.7587873339653015, "sliding": 7.7587873339653015, "recurrent": 11.863817691802979, "hybrid": 8.660477876663208},
+  "max_evaluation_loss": {"transformer": 8.133531749248505, "sliding": 8.133531749248505, "recurrent": 16.416045784950256, "hybrid": 9.75517350435257},
+  "mean_latency_ms": {"transformer": 8.259454332195068, "sliding": 9.720653400048226, "recurrent": 39.72873420037407, "hybrid": 16.475826100455986},
+  "three_seed_gate": true,
+  "gate_g7_passed": false,
+  "note": "Research-tier natural-text three-seed run is reproducible, but hybrid does not dominate Transformer/sliding on language quality or latency."
+}
